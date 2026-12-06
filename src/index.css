@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #0f1512;
+  --color-forest: #16201b;
+  --color-forest-mid: #233a2d;
+  --color-cream: #efe6d4;
+  --color-ink: #f3ecdc;
+  --color-ink-dark: #1b231e;
+  --color-mute: #a9b3a8;
+  --color-gold: #c8a15a;
+  --color-gold-deep: #6a5320;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes goldDrift {
+  0% {
+    transform: translateY(105vh) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.35;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-10vh) translateX(36px);
+    opacity: 0;
+  }
+}
+
+.dust-particle {
+  animation: goldDrift linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .dust-particle {
+    animation: none;
+    display: none;
+  }
+}
